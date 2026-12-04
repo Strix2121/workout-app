@@ -1,19 +1,17 @@
 import { isPlatformBrowser } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
 import { DestroyRef, Injectable, PLATFORM_ID, effect, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AppState } from './models';
 import { StateService } from './state.service';
-import { EMPTY, Subject, catchError, debounceTime, switchMap, tap } from 'rxjs';
+import { EMPTY, Subject, catchError, debounceTime, from, map, switchMap, tap } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class GoogleSheetApiService {
-  private readonly http = inject(HttpClient);
   private readonly state = inject(StateService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly changes = new Subject<AppState>();
-  readonly syncStatus = signal<'idle' | 'saving' | 'saved' | 'error'>('idle');
+  readonly syncStatus = signal<'idle' | 'saving' | 'sent' | 'error'>('idle');
   private readonly url =
     'https://script.google.com/macros/s/AKfycbybmRAQwxQVFE-9w1WXzrzKxgT3h146JqmM62NtSBKpgvd44QYUEO7xQVsXd4aSa6bEzA/exec';
 
@@ -25,7 +23,7 @@ export class GoogleSheetApiService {
       switchMap(state => {
         this.syncStatus.set('saving');
         return this.save(state).pipe(
-          tap(() => this.syncStatus.set('saved')),
+          tap(() => this.syncStatus.set('sent')),
           catchError((error: unknown) => {
             console.error('Google Sheets sync failed', error);
             this.syncStatus.set('error');
@@ -47,23 +45,17 @@ export class GoogleSheetApiService {
     });
   }
 
-  save(payload: unknown) {
-    return this.http.post(
-      this.url,
-      JSON.stringify({
+  private save(payload: AppState) {
+    return from(fetch(this.url, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8',
+      },
+      body: JSON.stringify({
         type: 'app-state',
         payload,
       }),
-      {
-        headers: {
-          'Content-Type': 'text/plain;charset=utf-8',
-        },
-        responseType: 'text',
-      },
-    );
-  }
-
-  getData() {
-    return this.http.get<unknown[]>(this.url);
+    })).pipe(map(() => undefined));
   }
 }

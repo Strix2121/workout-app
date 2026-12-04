@@ -78,7 +78,7 @@ export class App {
   syncLabel() {
     switch (this.sheetApi.syncStatus()) {
       case 'saving': return 'جارٍ الحفظ على Google Sheets';
-      case 'saved': return 'تم الحفظ على Google Sheets';
+      case 'sent': return 'تم إرسال طلب الحفظ إلى Google Sheets';
       case 'error': return 'تعذّر الحفظ على Google Sheets';
       default: return '';
     }
