@@ -191,3 +191,4 @@ details[open] summary:after{transform:rotate(-135deg) translate(-2px,0)}
 .session-header span{direction:inherit;font-size:12px}
 .session-header.start{direction:ltr}
 #top{gap:6px}
+.brand .sync-state.error{color:#dc3545}

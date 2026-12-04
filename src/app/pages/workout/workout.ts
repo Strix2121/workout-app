@@ -4,17 +4,12 @@ import { I18nService } from '../../core/i18n.service';
 import { TrPipe } from '../../core/tr-pipe';
 import { Exercise } from '../../core/models';
 import { today } from '../../core/utils';
-import { GoogleSheetApiService } from '../../core/google-sheet-api.service';
 
 @Component({
   selector: 'app-workout',
   standalone: true,
   imports: [TrPipe],
   template: `
-    <button class="add" (click)="saveWorkout()" style="margin-bottom:12px">
-      حفظ في Google Sheets
-    </button>
-
     <div class="hero">
       <div>
         <small>{{ 'يوم' | tr }} {{ di() + 1 }} {{ 'من' | tr }} 7</small>
@@ -96,21 +91,9 @@ import { GoogleSheetApiService } from '../../core/google-sheet-api.service';
 export class Workout {
   st = inject(StateService);
   i18n = inject(I18nService);
-  private readonly sheetApi = inject(GoogleSheetApiService);
   di = signal(0);
   C = 2 * Math.PI * 37.5;
   isTrue = (v: boolean) => v;
-
-  saveWorkout() {
-    this.sheetApi.save({
-      savedAt: new Date().toISOString(),
-      week: this.st.state().week,
-      days: this.st.state().days,
-    }).subscribe({
-      next: () => alert('تم الحفظ في Google Sheets'),
-      error: () => alert('تعذر الحفظ'),
-    });
-  }
 
   day = computed(() => this.st.state().days[this.di()]);
 

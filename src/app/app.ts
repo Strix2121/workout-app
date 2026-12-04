@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { I18nService } from './core/i18n.service';
 import { StateService } from './core/state.service';
+import { GoogleSheetApiService } from './core/google-sheet-api.service';
 import { TrPipe } from './core/tr-pipe';
 
 @Component({
@@ -15,6 +16,11 @@ import { TrPipe } from './core/tr-pipe';
         <div>
           <b>{{ 'برنامجي التدريبي' | tr }}</b>
           <small>{{ dateText() }}</small>
+          @if (sheetApi.syncStatus() !== 'idle') {
+            <small class="sync-state" [class.error]="sheetApi.syncStatus() === 'error'" role="status" aria-live="polite">
+              {{ syncLabel() | tr }}
+            </small>
+          }
         </div>
       </div>
       @if (st.sessionRunning()) {
@@ -55,6 +61,7 @@ import { TrPipe } from './core/tr-pipe';
 export class App {
   i18n = inject(I18nService);
   st = inject(StateService);
+  sheetApi = inject(GoogleSheetApiService);
   tabs = [
     { path: '/workout', label: 'التمارين' },
     { path: '/nutrition', label: 'السعرات' },
@@ -66,6 +73,15 @@ export class App {
     return new Date().toLocaleDateString(this.i18n.locale, {
       weekday: 'long', day: 'numeric', month: 'long',
     });
+  }
+
+  syncLabel() {
+    switch (this.sheetApi.syncStatus()) {
+      case 'saving': return 'جارٍ الحفظ على Google Sheets';
+      case 'saved': return 'تم الحفظ على Google Sheets';
+      case 'error': return 'تعذّر الحفظ على Google Sheets';
+      default: return '';
+    }
   }
 
   finishWorkout() {
