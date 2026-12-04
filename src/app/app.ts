@@ -43,7 +43,7 @@ import { TrPipe } from './core/tr-pipe';
 
     @if (st.restRemaining() !== null) {
       <div id="tb">
-        <b>{{ formatRest(st.restRemaining()!) }}</b>
+        <b>{{ st.formatSeconds(st.restRemaining()!) }}</b>
         <div class="timer-actions">
           <button (click)="st.addRest(30)">+30 {{ 'ث' | tr }}</button>
           <button (click)="st.skipRest()">{{ 'تخطي' | tr }}</button>
@@ -66,10 +66,6 @@ export class App {
     return new Date().toLocaleDateString(this.i18n.locale, {
       weekday: 'long', day: 'numeric', month: 'long',
     });
-  }
-
-  formatRest(seconds: number) {
-    return this.st.formatSeconds(seconds);
   }
 
   finishWorkout() {
