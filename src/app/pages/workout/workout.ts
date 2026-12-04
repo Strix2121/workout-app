@@ -144,5 +144,20 @@ export class Workout {
       const t = today();
       s.tl[t] = Math.max(0, (s.tl[t] || 0) + (o.d[j] ? 1 : -1));
     });
+    const o = this.wd(x);
+    if (o.d[j]) {
+      if (!this.st.sessionRunning()) this.st.startWorkout();
+      if (this.st.state().at !== false) this.st.startRest(x.r);
+    }
+  }
+
+  startWorkout() {
+    this.st.startWorkout();
+  }
+
+  finishWorkout() {
+    if (confirm(this.i18n.tr('أنهي التمرين وأحفظ المدة؟'))) {
+      this.st.finishWorkout();
+    }
   }
 }

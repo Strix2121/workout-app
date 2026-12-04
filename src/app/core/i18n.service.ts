@@ -41,6 +41,7 @@ export class I18nService {
   tr(s: string): string {
     if (this.lang !== 'en' || !/[\u0600-\u06FF]/.test(s)) return s;
     if (!this.DR) this.init();
+    if (this.DM![s]) return this.DM![s];
     return s.replace(this.DR!, (_m, p, k) => p + this.DM![k]);
   }
 }
