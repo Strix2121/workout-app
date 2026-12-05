@@ -72,16 +72,16 @@ interface Sug { kind: 'done' | 'first' | 'none' | 'combo' | 'list' | 'ok'; items
     <!-- وجبات اليوم -->
     <div class="card">
       <div class="mh">
-        <h3>🍴 {{ t('وجبات اليوم') }}</h3>
+        <h3><i class="bi bi-egg-fried section-icon" aria-hidden="true"></i> {{ t('وجبات اليوم') }}</h3>
         <small style="color:var(--mu)">{{ meals().length ? tot().k + ' ' + t('سعرة') : '' }}</small>
       </div>
 
       @for (g of groups(); track g.label) {
         <div class="gh">
-          <span>{{ g.icon }} {{ t(g.label) }}</span>
+          <span><i class="bi {{ g.icon }}" aria-hidden="true"></i> {{ t(g.label) }}</span>
           @if (g.k) { <small>{{ g.k }} {{ t('سعرة') }}</small> }
-          @if (g.slot && g.items.length) { <button (click)="saveTpl(g.key)">💾</button> }
-          @if (g.slot) { <button (click)="openSheet(g.key)">+</button> }
+          @if (g.slot && g.items.length) { <button (click)="saveTpl(g.key)" [attr.aria-label]="t('احفظ القالب')"><i class="bi bi-bookmark-plus" aria-hidden="true"></i></button> }
+          @if (g.slot) { <button (click)="openSheet(g.key)" [attr.aria-label]="t('أضف أكل')"><i class="bi bi-plus-lg" aria-hidden="true"></i></button> }
         </div>
         @for (it of g.items; track it.i) {
           @let m = it.m;
@@ -112,8 +112,8 @@ interface Sug { kind: 'done' | 'first' | 'none' | 'combo' | 'list' | 'ok'; items
                 <small>{{ m.k }} {{ t('سعرة') }} · <ng-container [ngTemplateOutlet]="dots" [ngTemplateOutletContext]="{ $implicit: m }"></ng-container></small>
               </span>
               <span class="sa">
-                <button (click)="editIdx.set(it.i)">✎</button>
-                <button (click)="delMeal(it.i)">🗑</button>
+                <button (click)="editIdx.set(it.i)" [attr.aria-label]="t('تعديل')"><i class="bi bi-pencil" aria-hidden="true"></i></button>
+                <button (click)="delMeal(it.i)" [attr.aria-label]="t('حذف')"><i class="bi bi-trash3" aria-hidden="true"></i></button>
               </span>
             </div>
           }
@@ -129,10 +129,10 @@ interface Sug { kind: 'done' | 'first' | 'none' | 'combo' | 'list' | 'ok'; items
 
     <!-- اقتراحات -->
     <details class="card" open>
-      <summary><span>💡 {{ t('اقتراحات تكمّل يومك') }}</span></summary>
+      <summary><span><i class="bi bi-lightbulb section-icon" aria-hidden="true"></i> {{ t('اقتراحات تكمّل يومك') }}</span></summary>
       <div class="cats" style="padding:10px 0 0">
         @for (x of SGT; track x[0]) {
-          <button [class.on]="sgt() === x[0]" (click)="sgt.set(x[0])">{{ x[1] }} {{ t(x[2]) }}</button>
+          <button [class.on]="sgt() === x[0]" (click)="sgt.set(x[0])"><i class="bi {{ x[1] }}" aria-hidden="true"></i> {{ t(x[2]) }}</button>
         }
       </div>
 
@@ -176,7 +176,7 @@ interface Sug { kind: 'done' | 'first' | 'none' | 'combo' | 'list' | 'ok'; items
     <!-- الماء -->
     <div class="card">
       <div class="mh">
-        <h3>💧 {{ t('الماء') }}</h3>
+        <h3><i class="bi bi-droplet-half section-icon" aria-hidden="true"></i> {{ t('الماء') }}</h3>
         <span class="sa">
           <button (click)="wset(water() - 1)">−</button>
           <b style="align-self:center;min-width:64px;text-align:center">{{ water() * 0.25 }} {{ t('لتر') }}</b>
@@ -253,22 +253,22 @@ interface Sug { kind: 'done' | 'first' | 'none' | 'combo' | 'list' | 'ok'; items
       <div id="sheet">
         <div class="sh-bg" (click)="closeSheet()"></div>
         <div class="sh-box">
-          <div class="sh-h"><h3>➕ {{ t('أضف أكل') }}</h3><button (click)="closeSheet()">✕</button></div>
+          <div class="sh-h"><h3><i class="bi bi-plus-circle section-icon" aria-hidden="true"></i> {{ t('أضف أكل') }}</h3><button (click)="closeSheet()" [attr.aria-label]="t('إغلاق')"><i class="bi bi-x-lg" aria-hidden="true"></i></button></div>
 
           <div class="cats" style="padding:0 0 10px">
             @for (s of SLOTS; track s[0]) {
-              <button [class.on]="curSl() === s[0]" (click)="msl.set(s[0])">{{ s[1] }} {{ t(s[2]) }}</button>
+              <button [class.on]="curSl() === s[0]" (click)="msl.set(s[0])"><i class="bi {{ s[1] }}" aria-hidden="true"></i> {{ t(s[2]) }}</button>
             }
           </div>
           <div class="cats" style="padding:0 0 10px">
-            <button [class.on]="shm() === 'q'" (click)="shm.set('q')">⚡ {{ t('سريع') }}</button>
-            <button [class.on]="shm() === 'f'" (click)="shm.set('f')">🔍 {{ t('كل الأكل') }}</button>
+            <button [class.on]="shm() === 'q'" (click)="shm.set('q')"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i> {{ t('سريع') }}</button>
+            <button [class.on]="shm() === 'f'" (click)="shm.set('f')"><i class="bi bi-search" aria-hidden="true"></i> {{ t('كل الأكل') }}</button>
           </div>
 
           @if (shm() === 'q') {
             <div class="cats" style="padding:0 0 6px">
               @for (q of QT; track q[0]) {
-                <button [class.on]="shq() === q[0]" (click)="setShq(q[0])">{{ q[1] }} {{ t(q[2]) }}</button>
+                <button [class.on]="shq() === q[0]" (click)="setShq(q[0])"><i class="bi {{ q[1] }}" aria-hidden="true"></i> {{ t(q[2]) }}</button>
               }
             </div>
             @if (shq() !== 't') {
@@ -440,9 +440,9 @@ export class Nutrition {
   date = this.ui.date;
   RC = 2 * Math.PI * 49;
   CATS = CATS;
-  SLOTS: string[][] = [['b', '🌅', 'فطور'], ['l', '☀️', 'غدا'], ['d', '🌙', 'عشا'], ['s', '🍎', 'سناك']];
-  QT: string[][] = [['r', '🕘', 'الأخيرة'], ['v', '⭐', 'المفضلة'], ['t', '🗂', 'قوالب']];
-  SGT: string[][] = [['m', '🍴', 'وجبة'], ['p', '🔴', 'بروتين'], ['c', '🟡', 'كارب'], ['f', '🟢', 'دهون']];
+  SLOTS: string[][] = [['b', 'bi-sunrise', 'فطور'], ['l', 'bi-sun', 'غدا'], ['d', 'bi-moon-stars', 'عشا'], ['s', 'bi-apple', 'سناك']];
+  QT: string[][] = [['r', 'bi-clock-history', 'الأخيرة'], ['v', 'bi-star', 'المفضلة'], ['t', 'bi-collection', 'قوالب']];
+  SGT: string[][] = [['m', 'bi-egg-fried', 'وجبة'], ['p', 'bi-lightning-charge', 'بروتين'], ['c', 'bi-basket2', 'كارب'], ['f', 'bi-droplet', 'دهون']];
   ACT: [number, string][] = [
     [1.2, 'قليل الحركة (بدون تمرين)'], [1.375, 'نشاط خفيف (تمرين 1-3 أيام)'],
     [1.55, 'نشاط متوسط (تمرين 3-5 أيام)'], [1.725, 'نشاط عالي (تمرين 6-7 أيام)'],
@@ -491,7 +491,7 @@ export class Nutrition {
       const items = ix.filter(({ m }) => (key ? m.s === key : !this.SLOTS.some(s => s[0] === m.s)));
       return { key: key ?? '', slot: !!key, icon, label, items, k: items.reduce((a, x) => a + x.m.k, 0) };
     };
-    return [grp(null, '🍴', 'بدون تصنيف'), ...this.SLOTS.map(s => grp(s[0], s[1], s[2]))].filter(g => g.slot || g.items.length);
+    return [grp(null, 'bi-egg-fried', 'بدون تصنيف'), ...this.SLOTS.map(s => grp(s[0], s[1], s[2]))].filter(g => g.slot || g.items.length);
   });
 
   prevMeals = computed(() => this.st.state().meals[addDays(this.date(), -1)] ?? []);

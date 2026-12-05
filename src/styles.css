@@ -135,7 +135,12 @@ h3{font-size:17px;font-weight:800}
 .i.f{fill:currentColor}
 .i.big{display:block;width:40px;height:40px;margin:0 auto 8px;color:var(--mu)}
 h3 .i,summary .i,.gh .i,.sug .i{color:var(--ac)}
-.logo .i{width:22px;height:22px;color:#fff}
+.logo .bi{font-size:22px;color:#fff}
+.section-icon{color:var(--ac);margin-inline-end:5px}
+.bi{line-height:1;vertical-align:-.08em}
+#nav .ic .bi{font-size:19px}
+#nav .on .ic{background:var(--tint)}
+#nav button>span:last-child{line-height:1.2}
 .set .ok .i{width:22px;height:22px;stroke-width:2.8}
 .eh button .i{width:18px;height:18px}
 .sa button .i{width:18px;height:18px}
@@ -192,3 +197,54 @@ details[open] summary:after{transform:rotate(-135deg) translate(-2px,0)}
 .session-header.start{direction:ltr}
 #top{gap:6px}
 .brand .sync-state.error{color:#dc3545}
+
+/* Interaction polish */
+button{position:relative;overflow:hidden}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid color-mix(in srgb,var(--ac) 55%,transparent);outline-offset:3px}
+.card,.ex,.days button,.sc,.kp{border:1px solid color-mix(in srgb,var(--ln) 70%,transparent);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.card:hover,.ex:hover{border-color:color-mix(in srgb,var(--ac) 22%,var(--ln))}
+button .bi{transition:transform .2s ease}
+button:active .bi{transform:scale(.88)}
+.logo{animation:logo-pop .65s cubic-bezier(.2,.8,.2,1) both}
+.hero{background-size:140% 140%;animation:hero-enter .5s ease-out both}
+.hero:before{animation:hero-orbit 12s ease-in-out infinite alternate}
+.ring svg circle:last-child{transition:stroke-dashoffset .65s cubic-bezier(.22,.8,.35,1)}
+.days button:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(18,23,43,.12)}
+.days button.on{box-shadow:0 8px 20px rgba(91,75,255,.3)}
+.days button.on:hover{transform:translateY(-3px) scale(1.02)}
+.set{transition:background .2s ease,transform .2s ease}
+.set.done{animation:set-complete .3s ease-out}
+.set .ok{transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+.set.done .ok{box-shadow:0 4px 12px color-mix(in srgb,var(--f) 38%,transparent)}
+.set.done .ok:hover{transform:scale(1.08)}
+.cup{position:relative;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease,background .25s ease}
+.cup:hover{transform:translateY(-3px);box-shadow:0 6px 12px rgba(59,155,255,.2)}
+.cup.on{background:linear-gradient(180deg,var(--card) 0 24%,#56b4ff 24% 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.kp:hover,.sc:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.dn{transition:transform .3s ease,filter .3s ease}
+.dn:hover{transform:scale(1.04);filter:drop-shadow(0 8px 14px rgba(91,75,255,.2))}
+#nav button{transition:color .2s ease,background .2s ease,transform .2s ease}
+#nav button:hover{transform:translateY(-2px);color:var(--ac)}
+#nav .ic{transition:background .2s ease,transform .2s ease}
+#nav .on .ic{transform:scale(1.08)}
+details summary{transition:color .2s ease}
+details[open] summary{color:var(--ac)}
+details[open] summary:after{transition:transform .25s ease}
+.sh-box{animation:sheet-up .28s cubic-bezier(.2,.8,.2,1) both}
+main#v>app-workout,main#v>app-nutrition,main#v>app-charts,main#v>app-settings{display:block;animation:page-in .3s ease-out both}
+.session-header{box-shadow:0 4px 14px color-mix(in srgb,var(--ac) 15%,transparent)}
+#tb{animation:timer-in .24s ease-out both}
+@keyframes logo-pop{from{opacity:0;transform:scale(.78) rotate(-8deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes hero-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hero-orbit{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-18px,12px,0) scale(1.08)}}
+@keyframes set-complete{50%{transform:scale(1.015)}}
+@keyframes sheet-up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes timer-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes page-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(hover:hover){
+  button:hover{filter:brightness(.98)}
+  .card:hover,.ex:hover{box-shadow:0 12px 30px rgba(18,23,43,.09)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}

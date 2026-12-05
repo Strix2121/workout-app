@@ -10,10 +10,10 @@ import { today } from '../../core/utils';
     <div class="card">
       <h3>{{ t('النسخة الاحتياطية') }}</h3>
       <p class="nt">{{ t('آخر نسخة') }}: {{ bk() }}</p>
-      <button class="add" (click)="share()" style="margin-top:10px">⬆ {{ t('شارك على واتساب') }}</button>
+      <button class="add" (click)="share()" style="margin-top:10px"><i class="bi bi-whatsapp" aria-hidden="true"></i> {{ t('شارك على واتساب') }}</button>
       <div class="two" style="margin-top:8px">
-        <button (click)="download()">⬇ {{ t('تحميل نسخة') }}</button>
-        <button (click)="imf.click()">📁 {{ t('استرجاع نسخة') }}</button>
+        <button (click)="download()"><i class="bi bi-download" aria-hidden="true"></i> {{ t('تحميل نسخة') }}</button>
+        <button (click)="imf.click()"><i class="bi bi-folder2-open" aria-hidden="true"></i> {{ t('استرجاع نسخة') }}</button>
       </div>
       <input #imf type="file" accept=".txt,.json,text/plain,application/json" hidden (change)="im(imf)">
       <button (click)="imf2.click()" style="background:none;padding:6px 0;font-size:13px;color:var(--mu)">{{ t('ما لقيت ملفك؟ اختر من كل الملفات') }}</button>
@@ -37,12 +37,12 @@ import { today } from '../../core/utils';
     <div class="card">
       <h3>{{ t('حالة التخزين') }}</h3>
       <p class="nt" style="direction:ltr;text-align:start;word-break:break-all">{{ origin }}</p>
-      <p class="nt">💡 {{ t('ضيف التطبيق للشاشة الرئيسية. Safari بيمسح بيانات المواقع اللي ما استخدمتها 7 أيام، وتخزين Safari منفصل عن تخزين التطبيق اللي على الشاشة الرئيسية، فإذا بدك تنقل بياناتك استعمل النسخة الاحتياطية.') }}</p>
+      <p class="nt"><i class="bi bi-lightbulb section-icon" aria-hidden="true"></i> {{ t('ضيف التطبيق للشاشة الرئيسية. Safari بيمسح بيانات المواقع اللي ما استخدمتها 7 أيام، وتخزين Safari منفصل عن تخزين التطبيق اللي على الشاشة الرئيسية، فإذا بدك تنقل بياناتك استعمل النسخة الاحتياطية.') }}</p>
       <p class="nt">{{ t('تخزين دائم') }}: <b>{{ persisted() }}</b></p>
       <p class="nt">{{ t('آخر حفظ') }}: {{ lastSave() }}<br>{{ days() }} {{ t('يوم فيه وجبات') }} · {{ sets() }} {{ t('مجموعة بأوزان') }}</p>
       <button (click)="persist()" style="width:100%">{{ t('اطلب تخزين دائم') }}</button>
       @if (undo()) {
-        <button (click)="doUndo()" style="width:100%;margin-top:8px">↩ {{ t('تراجع عن آخر مسح أو استرجاع') }}</button>
+        <button (click)="doUndo()" style="width:100%;margin-top:8px"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> {{ t('تراجع عن آخر مسح أو استرجاع') }}</button>
       }
     </div>
 

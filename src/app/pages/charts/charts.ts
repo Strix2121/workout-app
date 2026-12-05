@@ -19,7 +19,7 @@ import { addDays, e1rm, pcn, today } from '../../core/utils';
 
     <!-- ملخص 7 أيام -->
     <div class="card">
-      <h3>📊 {{ t('ملخص آخر 7 أيام') }}</h3>
+      <h3><i class="bi bi-bar-chart-line section-icon" aria-hidden="true"></i> {{ t('ملخص آخر 7 أيام') }}</h3>
       <div class="kpg">
         @for (k of kpis(); track k.l) {
           <div class="kp"><small>{{ t(k.l) }}</small><b>{{ k.v }}</b><small>{{ k.sb }}</small></div>
@@ -47,7 +47,7 @@ import { addDays, e1rm, pcn, today } from '../../core/utils';
 
     <!-- حجم التمرين -->
     <div class="card">
-      <h3>🏋 {{ t('حجم التمرين الأسبوعي') }}</h3>
+      <h3><i class="bi bi-activity section-icon" aria-hidden="true"></i> {{ t('حجم التمرين الأسبوعي') }}</h3>
       @if (vol().any) {
         <svg class="ch" viewBox="0 0 330 150">
           @for (b of vol().bars; track b.k) {
@@ -64,7 +64,7 @@ import { addDays, e1rm, pcn, today } from '../../core/utils';
 
     <!-- تقويم -->
     <div class="card">
-      <h3>📅 {{ t('تقويم التمارين') }}</h3>
+      <h3><i class="bi bi-calendar3 section-icon" aria-hidden="true"></i> {{ t('تقويم التمارين') }}</h3>
       <div class="hmg">
         @for (h of heat().hd; track $index) { <small>{{ h }}</small> }
         @for (c of heat().cells; track $index) { <i [class]="'hm l' + c.l">{{ c.d }}</i> }
@@ -76,7 +76,7 @@ import { addDays, e1rm, pcn, today } from '../../core/utils';
 
     <!-- أرقام قياسية -->
     <div class="card">
-      <h3>🏆 {{ t('أرقامك القياسية') }}</h3>
+      <h3><i class="bi bi-trophy section-icon" aria-hidden="true"></i> {{ t('أرقامك القياسية') }}</h3>
       @if (prs().length) {
         <div class="qb" style="margin-top:10px">
           @for (p of prs(); track p.n) {

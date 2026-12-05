@@ -81,7 +81,9 @@ import { today } from '../../core/utils';
                    (change)="setW(x, j, $any($event.target).value)">
             <input type="number" inputmode="numeric" placeholder="0" [value]="o.q[j]"
                    (change)="setQ(x, j, $any($event.target).value)">
-            <button class="ok" (click)="toggle(x, j)">✓</button>
+            <button class="ok" (click)="toggle(x, j)" [attr.aria-label]="'تسجيل المجموعة' | tr">
+              <i class="bi bi-check-lg" aria-hidden="true"></i>
+            </button>
           </div>
         }
       </div>
