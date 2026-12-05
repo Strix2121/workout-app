@@ -13,7 +13,7 @@ export class GoogleSheetApiService {
   private readonly changes = new Subject<AppState>();
   readonly syncStatus = signal<'idle' | 'saving' | 'sent' | 'error'>('idle');
   private readonly url =
-    'https://script.google.com/macros/s/AKfycbybmRAQwxQVFE-9w1WXzrzKxgT3h146JqmM62NtSBKpgvd44QYUEO7xQVsXd4aSa6bEzA/exec';
+    'https://script.google.com/macros/s/AKfycbxHAdnJzvIvOlBn1FHpjE0hTCPG4_r3ZUewD4u6GZyhqvLmBZANs_nQbWMP6_kCQHu7Nw/exec';
 
   constructor() {
     if (!this.isBrowser) return;
