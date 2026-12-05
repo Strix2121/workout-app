@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { StateService } from '../../core/state.service';
 import { I18nService } from '../../core/i18n.service';
 import { today } from '../../core/utils';
+import { GoogleSheetApiService } from '../../core/google-sheet-api.service';
 
 @Component({
   selector: 'app-settings',
@@ -15,6 +16,12 @@ import { today } from '../../core/utils';
         <button (click)="download()"><i class="bi bi-download" aria-hidden="true"></i> {{ t('تحميل نسخة') }}</button>
         <button (click)="imf.click()"><i class="bi bi-folder2-open" aria-hidden="true"></i> {{ t('استرجاع نسخة') }}</button>
       </div>
+      <button (click)="exportToSheet()" [disabled]="exporting()" style="width:100%;margin-top:8px">
+        <i class="bi bi-cloud-arrow-up" aria-hidden="true"></i> {{ t('تصدير نسخة إلى Google Sheets') }}
+      </button>
+      @if (sheetMsg()) {
+        <p class="nt" role="status" aria-live="polite">{{ sheetMsg() }}</p>
+      }
       <input #imf type="file" accept=".txt,.json,text/plain,application/json" hidden (change)="im(imf)">
       <button (click)="imf2.click()" style="background:none;padding:6px 0;font-size:13px;color:var(--mu)">{{ t('ما لقيت ملفك؟ اختر من كل الملفات') }}</button>
       <input #imf2 type="file" hidden (change)="im(imf2)">
@@ -58,12 +65,15 @@ import { today } from '../../core/utils';
 export class Settings {
   st = inject(StateService);
   i18n = inject(I18nService);
+  private readonly sheetApi = inject(GoogleSheetApiService);
   t = (s: string) => this.i18n.tr(s);
 
   origin = location.origin + location.pathname;
   msg = signal('');
   persisted = signal('…');
   undo = signal(this.st.hasUndo());
+  exporting = signal(false);
+  sheetMsg = signal('');
 
   constructor() { this.checkPersist(); }
 
@@ -86,6 +96,21 @@ export class Settings {
   setVb(v: boolean) {
     this.st.update(s => { s.vb = v; });
     if (v && navigator.vibrate) navigator.vibrate(120);
+  }
+
+  exportToSheet() {
+    this.exporting.set(true);
+    this.sheetMsg.set(this.t('جارٍ إرسال النسخة إلى Google Sheets'));
+    this.sheetApi.exportNow().subscribe({
+      next: () => {
+        this.exporting.set(false);
+        this.sheetMsg.set(this.t('تم إرسال طلب التصدير إلى Google Sheets؛ تحقق من الشيت للتأكد من ظهوره.'));
+      },
+      error: () => {
+        this.exporting.set(false);
+        this.sheetMsg.set(this.t('تعذر إرسال النسخة إلى Google Sheets.'));
+      },
+    });
   }
 
   /* ---------- نسخ احتياطي ---------- */

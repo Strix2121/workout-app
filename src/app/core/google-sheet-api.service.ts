@@ -58,4 +58,19 @@ export class GoogleSheetApiService {
       }),
     })).pipe(map(() => undefined));
   }
+
+  exportNow() {
+    if (!this.isBrowser) return EMPTY;
+    const snapshot = JSON.parse(JSON.stringify(this.state.state())) as AppState;
+    this.syncStatus.set('saving');
+    return this.save(snapshot).pipe(
+      tap({
+        next: () => this.syncStatus.set('sent'),
+        error: (error: unknown) => {
+          this.syncStatus.set('error');
+          console.error('Google Sheets export failed', error);
+        },
+      }),
+    );
+  }
 }
